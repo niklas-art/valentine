@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will you be my Valentine?</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ffc0cb 0%, #ffb6c1 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .mobile-warning {
+            display: none;
+            background: white;
+            border-radius: 20px;
+            padding: 50px 40px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            max-width: 350px;
+            width: 85%;
+        }
+
+        .mobile-warning h2 {
+            font-size: 32px;
+            color: #ff4d6d;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .mobile-warning p {
+            font-size: 18px;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 900px) {
+            .container {
+                display: none !important;
+            }
+            .mobile-warning {
+                display: block;
+            }
+            body::before {
+                content: 'Oops!';
+                position: absolute;
+                left: -9999px;
+            }
+        }
+
+        .container {
+            background: white;
+            border-radius: 30px;
+            padding: 60px 50px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            position: relative;
+            max-width: 500px;
+            width: 90%;
+        }
+
+        .bee {
+            font-size: 80px;
+            margin-bottom: 20px;
+            display: inline-block;
+            position: relative;
+        }
+
+        .bee::after {
+            content: '💝';
+            position: absolute;
+            font-size: 35px;
+            top: -10px;
+            right: -15px;
+            animation: heartBeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        h1 {
+            font-size: 28px;
+            color: #333;
+            margin-bottom: 40px;
+            font-weight: 600;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        button {
+            padding: 18px 45px;
+            font-size: 24px;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .yes-btn {
+            background: linear-gradient(135deg, #ff4d6d 0%, #ff758f 100%);
+            color: white;
+            box-shadow: 0 5px 20px rgba(255, 77, 109, 0.4);
+        }
+
+        .yes-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(255, 77, 109, 0.5);
+        }
+
+        .no-btn {
+            background: #e0e0e0;
+            color: #666;
+            position: relative;
+        }
+
+        .no-btn:hover {
+            background: #d0d0d0;
+        }
+
+        .no-btn.smaller {
+            padding: 10px 25px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .yes-btn.bigger {
+            padding: 22px 55px;
+            font-size: 28px;
+            transition: all 0.3s ease;
+        }
+
+        .note {
+            color: #888;
+            font-size: 13px;
+            margin-top: 15px;
+        }
+
+        .celebration {
+            display: none;
+        }
+
+        .celebration.show {
+            display: block;
+        }
+
+        .celebration h2 {
+            font-size: 40px;
+            color: #ff4d6d;
+            margin: 20px 0;
+            animation: bounce 0.6s ease;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .celebration-image {
+            max-width: 100%;
+            width: 300px;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 20px;
+            margin-top: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .credit {
+            margin-top: 40px;
+            color: #999;
+            font-size: 10px;
+        }
+
+        .confetti {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background: #ff4d6d;
+            position: absolute;
+            animation: confetti-fall 3s linear infinite;
+            opacity: 0.9;
+            box-shadow: 0 0 10px currentColor;
+        }
+
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(100vh) rotate(720deg) scale(0.5);
+                opacity: 0;
+            }
+        }
+
+        .initial-content.hide {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="mobile-warning">
+        <h2>Oops!</h2>
+        <p>Du solltest diesen Link besser am PC öffnen</p>
+    </div>
+    
+    <div class="container">
+        <div class="initial-content">
+            <div class="bee">🐝</div>
+            <h1>Charlotte will you be my valentine?</h1>
+            <div class="buttons">
+                <button class="yes-btn" onclick="sayYes()">Yes</button>
+                <button class="no-btn" id="noBtn">No</button>
+            </div>
+            <div class="credit">made by niklas <3</div>
+        </div>
+        
+        <div class="celebration">
+            <div class="bee">🐝</div>
+            <h1>Charlotte will you be my valentine?</h1>
+            <h2>yess 😎</h2>
+            <img src="https://media.giphy.com/media/g9582DNuQppxC/giphy.gif" 
+                 alt="Celebration" 
+                 class="celebration-image">
+            <div class="credit">made by niklas <3</div>
+        </div>
+    </div>
+
+    <script>
+        // Change title on mobile
+        if (window.innerWidth <= 900) {
+            document.title = 'Oops!';
+        }
+        
+        const noBtn = document.getElementById('noBtn');
+        const container = document.querySelector('.container');
+        let proximityThreshold = 100; // Distance in pixels to trigger movement
+        let hasMovedOnce = false;
+        let isMoving = false; // Prevent movement during animation
+
+        document.addEventListener('mousemove', (e) => {
+            if (!noBtn || document.querySelector('.celebration').classList.contains('show') || isMoving) return;
+            
+            const btnRect = noBtn.getBoundingClientRect();
+            const btnCenterX = btnRect.left + btnRect.width / 2;
+            const btnCenterY = btnRect.top + btnRect.height / 2;
+            
+            const distance = Math.sqrt(
+                Math.pow(e.clientX - btnCenterX, 2) + 
+                Math.pow(e.clientY - btnCenterY, 2)
+            );
+            
+            if (distance < proximityThreshold) {
+                moveButtonAwayFromMouse(noBtn, e.clientX, e.clientY);
+            }
+        });
+
+        function moveButtonAwayFromMouse(button, mouseX, mouseY) {
+            isMoving = true; // Lock during movement
+            
+            // First time moving - change sizes
+            if (!hasMovedOnce) {
+                noBtn.classList.add('smaller');
+                document.querySelector('.yes-btn').classList.add('bigger');
+                hasMovedOnce = true;
+            }
+            
+            const container = document.querySelector('.container');
+            const containerRect = container.getBoundingClientRect();
+            const buttonRect = button.getBoundingClientRect();
+            
+            const maxX = containerRect.width - buttonRect.width - 40;
+            const maxY = containerRect.height - buttonRect.height - 40;
+            
+            // Move to a position that's far from the mouse
+            let newX, newY;
+            let attempts = 0;
+            
+            do {
+                newX = Math.random() * maxX;
+                newY = Math.random() * maxY;
+                
+                // Calculate distance from mouse to new position
+                const newCenterX = newX + buttonRect.width / 2;
+                const newCenterY = newY + buttonRect.height / 2;
+                const distanceFromMouse = Math.sqrt(
+                    Math.pow(mouseX - (containerRect.left + newCenterX), 2) + 
+                    Math.pow(mouseY - (containerRect.top + newCenterY), 2)
+                );
+                
+                // Keep trying until we find a position far enough from mouse
+                if (distanceFromMouse > proximityThreshold * 1.5) break;
+                attempts++;
+            } while (attempts < 10);
+            
+            button.style.position = 'absolute';
+            button.style.transition = 'all 0.15s ease-out';
+            button.style.left = newX + 'px';
+            button.style.top = newY + 'px';
+            
+            // Unlock after animation completes
+            setTimeout(() => {
+                isMoving = false;
+            }, 200);
+        }
+
+        function sayYes() {
+            document.querySelector('.initial-content').classList.add('hide');
+            document.querySelector('.celebration').classList.add('show');
+            createConfetti();
+        }
+
+        function createConfetti() {
+            const colors = ['#FF0000', '#FF7F00', '#FFFF00', '#00FF00', '#0000FF', '#4B0082', '#9400D3', '#FF1493', '#00FFFF'];
+            const shapes = ['circle', 'square', 'triangle'];
+            
+            for (let i = 0; i < 150; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    
+                    const shape = shapes[Math.floor(Math.random() * shapes.length)];
+                    const size = Math.random() * 8 + 4;
+                    const color = colors[Math.floor(Math.random() * colors.length)];
+                    
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.top = -20 + 'px';
+                    confetti.style.width = size + 'px';
+                    confetti.style.height = size + 'px';
+                    confetti.style.background = color;
+                    confetti.style.color = color;
+                    
+                    if (shape === 'circle') {
+                        confetti.style.borderRadius = '50%';
+                    } else if (shape === 'triangle') {
+                        confetti.style.width = '0';
+                        confetti.style.height = '0';
+                        confetti.style.background = 'transparent';
+                        confetti.style.borderLeft = size/2 + 'px solid transparent';
+                        confetti.style.borderRight = size/2 + 'px solid transparent';
+                        confetti.style.borderBottom = size + 'px solid ' + color;
+                        confetti.style.boxShadow = 'none';
+                    }
+                    
+                    confetti.style.animationDelay = Math.random() * 1 + 's';
+                    confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                    
+                    const drift = (Math.random() - 0.5) * 200;
+                    confetti.style.setProperty('--drift', drift + 'px');
+                    
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => confetti.remove(), 6000);
+                }, i * 15);
+            }
+        }
+    </script>
+</body>
+</html>
